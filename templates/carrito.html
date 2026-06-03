@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Carrito - Essence Luxe{% endblock %}
+{% block content %}
+<div class="container">
+    <h2 class="section-title">🛒 Mi Carrito</h2>
+    {% if carrito %}
+        <div style="background: white; border-radius: 15px; padding: 2rem;">
+            {% for item in carrito %}
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 1rem; border-bottom: 1px solid #eee;">
+                <div><strong>{{ item.nombre }}</strong><br>${{ item.precio }} x {{ item.cantidad }}</div>
+                <div><strong>Total: ${{ (item.precio * item.cantidad)|round(2) }}</strong><button class="btn" onclick="eliminarItem({{ item.id }})" style="margin-left: 1rem; background: #e74c3c;">🗑️</button></div>
+            </div>
+            {% endfor %}
+            <div style="margin-top: 2rem; text-align: right;"><h3>Total General: ${{ total }}</h3><button class="btn" onclick="mostrarFormulario()" style="margin-top: 1rem;">Finalizar Compra</button></div>
+        </div>
+        <div id="formulario" style="display: none; margin-top: 2rem; background: white; border-radius: 15px; padding: 2rem;">
+            <h3>📝 Datos de envío</h3>
+            <form action="/finalizar-compra" method="POST">
+                <input type="text" name="nombre" placeholder="Nombre completo" required style="width:100%; padding: 10px; margin: 10px 0; border: 1px solid #ddd; border-radius: 8px;">
+                <input type="email" name="email" placeholder="Email" required style="width:100%; padding: 10px; margin: 10px 0; border: 1px solid #ddd; border-radius: 8px;">
+                <input type="text" name="direccion" placeholder="Dirección de envío" required style="width:100%; padding: 10px; margin: 10px 0; border: 1px solid #ddd; border-radius: 8px;">
+                <button type="submit" class="btn" style="width:100%">Confirmar Compra</button>
+            </form>
+        </div>
+    {% else %}
+        <p style="text-align: center; color: #888;">Tu carrito está vacío</p>
+        <div style="text-align: center; margin-top: 2rem;"><a href="/productos" class="btn">Ver Perfumes</a></div>
+    {% endif %}
+</div>
+<script>
+    async function eliminarItem(id) { const response = await fetch('/api/carrito/eliminar', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({id: id}) }); const data = await response.json(); if (data.success) location.reload(); }
+    function mostrarFormulario() { document.getElementById('formulario').style.display = 'block'; }
+</script>
+{% endblock %}

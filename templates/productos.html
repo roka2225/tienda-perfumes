@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Catálogo - Luxe Scents{% endblock %}
+{% block content %}
+<div class="container">
+    <h2 class="section-title">✨ Nuestros Perfumes ✨</h2>
+    
+    <!-- Filtros simples (estilo) -->
+    <div style="display: flex; justify-content: center; gap: 1rem; margin-bottom: 2rem; flex-wrap: wrap;">
+        <button class="btn btn-outline" style="background: #8b5a2b; color: white;" onclick="filtrar('todos')">Todos</button>
+        <button class="btn btn-outline" onclick="filtrar('hombre')">Hombre</button>
+        <button class="btn btn-outline" onclick="filtrar('mujer')">Mujer</button>
+        <button class="btn btn-outline" onclick="filtrar('unisex')">Unisex</button>
+    </div>
+    
+    <div class="products-grid" id="productosGrid">
+        {% for producto in productos %}
+        <div class="product-card" data-categoria="{{ producto.categoria }}">
+            <img class="product-img" src="{{ producto.imagen }}" alt="{{ producto.nombre }}" loading="lazy">
+            <div class="product-info">
+                <div class="product-title">{{ producto.nombre }}</div>
+                <span class="product-category">{{ producto.categoria }}</span>
+                <div class="product-price">${{ "%.2f"|format(producto.precio) }}</div>
+                <p class="product-desc">{{ producto.descripcion[:60] }}...</p>
+                <button class="add-to-cart" onclick="agregarCarrito({{ producto.id }})">Agregar al carrito</button>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<script>
+    function filtrar(categoria) {
+        const productos = document.querySelectorAll('.product-card');
+        productos.forEach(producto => {
+            if (categoria === 'todos' || producto.dataset.categoria === categoria) {
+                producto.style.display = 'block';
+            } else {
+                producto.style.display = 'none';
+            }
+        });
+    }
+    
+    async function agregarCarrito(id) {
+        const response = await fetch('/api/carrito/agregar', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({id: id})
+        });
+        const data = await response.json();
+        if (data.success) {
+            alert('✅ Producto agregado al carrito');
+            location.reload();
+        }
+    }
+</script>
+{% endblock %}

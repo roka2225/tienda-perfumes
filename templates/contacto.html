@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Contacto - Essence Luxe{% endblock %}
+{% block content %}
+<div class="container">
+    <h2 class="section-title">📞 Contáctanos</h2>
+    <div style="max-width: 600px; margin: 0 auto; background: white; border-radius: 15px; padding: 2rem;">
+        <form action="/contacto" method="POST">
+            <input type="text" name="nombre" placeholder="Tu nombre" required style="width:100%; padding: 12px; margin: 10px 0; border: 1px solid #ddd; border-radius: 8px;">
+            <input type="email" name="email" placeholder="Tu email" required style="width:100%; padding: 12px; margin: 10px 0; border: 1px solid #ddd; border-radius: 8px;">
+            <input type="text" name="asunto" placeholder="Asunto" style="width:100%; padding: 12px; margin: 10px 0; border: 1px solid #ddd; border-radius: 8px;">
+            <textarea name="mensaje" rows="4" placeholder="Mensaje" required style="width:100%; padding: 12px; margin: 10px 0; border: 1px solid #ddd; border-radius: 8px;"></textarea>
+            <button type="submit" class="btn" style="width:100%">Enviar Mensaje</button>
+        </form>
+        <div style="margin-top: 2rem; text-align: center;"><p>📧 info@essenceluxe.com</p><p>📞 +1 234 567 890</p><p>📍 Madrid, España</p></div>
+    </div>
+</div>
+{% endblock %}

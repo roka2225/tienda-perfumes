@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Inicio - Luxe Scents{% endblock %}
+{% block content %}
+
+<!-- Hero Section -->
+<section style="background: linear-gradient(135deg, #2c1810 0%, #1e1e2a 100%); color: white; padding: 4rem 2rem; text-align: center;">
+    <div style="max-width: 800px; margin: 0 auto;">
+        <h2 style="font-size: 3rem; margin-bottom: 1rem;">Descubre tu Esencia</h2>
+        <p style="font-size: 1.2rem; margin-bottom: 2rem; opacity: 0.9;">Perfumes exclusivos para quienes buscan lo mejor. Hasta 70% de descuento en marcas de lujo.</p>
+        <a href="/productos" class="btn" style="background: white; color: #2c1810;">Ver Colección →</a>
+    </div>
+</section>
+
+<!-- Sección de Destacados -->
+<div class="container">
+    <h2 class="section-title">✨ Perfumes Destacados ✨</h2>
+    <div class="products-grid">
+        {% for producto in productos %}
+        <div class="product-card">
+            <img class="product-img" src="{{ producto.imagen }}" alt="{{ producto.nombre }}" loading="lazy">
+            <div class="product-info">
+                <div class="product-title">{{ producto.nombre }}</div>
+                <span class="product-category">{{ producto.categoria }}</span>
+                <div class="product-price">${{ "%.2f"|format(producto.precio) }}</div>
+                <p class="product-desc">{{ producto.descripcion[:60] }}...</p>
+                <button class="add-to-cart" onclick="agregarCarrito({{ producto.id }})">Agregar al carrito</button>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    
+    <div style="text-align: center; margin-top: 2rem;">
+        <a href="/productos" class="btn btn-outline">Ver todos los perfumes →</a>
+    </div>
+</div>
+
+<!-- Sección de Marcas / Logos -->
+<div style="background: #f0f0f0; padding: 2rem; text-align: center;">
+    <p style="color: #666; letter-spacing: 2px;">MARCAS QUE TE ENCANTAN</p>
+    <div style="display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; margin-top: 1rem;">
+        <span style="font-weight: 600;">Dior</span>
+        <span style="font-weight: 600;">Chanel</span>
+        <span style="font-weight: 600;">Tom Ford</span>
+        <span style="font-weight: 600;">Versace</span>
+        <span style="font-weight: 600;">Armani</span>
+        <span style="font-weight: 600;">YSL</span>
+    </div>
+</div>
+
+<script>
+    async function agregarCarrito(id) {
+        const response = await fetch('/api/carrito/agregar', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({id: id})
+        });
+        const data = await response.json();
+        if (data.success) {
+            alert('✅ Producto agregado al carrito');
+            location.reload(); // Recargar para actualizar el contador
+        }
+    }
+</script>
+{% endblock %}

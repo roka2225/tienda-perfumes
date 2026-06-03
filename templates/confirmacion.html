@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Compra Confirmada - Essence Luxe{% endblock %}
+{% block content %}
+<div class="container" style="text-align: center;">
+    <div style="background: white; border-radius: 15px; padding: 3rem; max-width: 500px; margin: 0 auto;">
+        <div style="font-size: 4rem;">🎉</div>
+        <h2>¡Gracias por tu compra!</h2>
+        <p style="margin: 1rem 0;">Hemos recibido tu pedido, {{ nombre }}.</p>
+        <p><strong>Total: ${{ total }}</strong></p>
+        <a href="/productos" class="btn" style="margin-top: 1rem;">Seguir comprando</a>
+    </div>
+</div>
+{% endblock %}
